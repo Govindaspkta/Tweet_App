@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block content %}
+
+<h2 class="text-center me-2">Your Searched Results</h2>
+
+  {% if tweets %}
+  <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+
+    {% for tweet in tweets %}
+ 
+    <div class="card bg-dark text-white border-light" style="width: 18rem;">
+    {% if tweet.photo %}
+  <img class="card-img-top" src="{{tweet.photo.url}}" alt="Card image cap">
+  {% else %} 
+  <img class ="card-img-top" src= "{% static 'default.jpg' %}" alt= "No image">
+  {% endif %}
+  <div class="card-body">
+    <h5 class="card-title"> {{tweet.user.username}}</h5>
+    <p class="card-text">{{tweet.text}}</p>
+  </div>
+</div>
+    {% endfor %}
+
+ </div>
+{%else%}
+<p> No tweets found for "{{ query}}"</p>
+{% endif %}
+<div class="text-center mt-4">
+<a href= "{% url 'tweet_list' %}">Back to Tweets </a>
+</div>
+{% endblock %}

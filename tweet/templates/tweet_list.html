@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+{% load static%}
+{% block title %}
+Django  Tweet App
+{% endblock %}
+
+{% block content %}
+<h1 class="text-center text-white mt-4"> Welcome to Tweet App </h1>
+<div class="text-center mb-4">
+
+<a href= "{% url  'tweet_create' %}" class ="btn btn-success">Create your tweet</a>
+</div>
+
+<div class="container d-flex flex-wrap justify-content-center gap-4">
+    {% for tweet in tweets %}
+    <div class="card bg-dark text-white border-light" style="width: 18rem;">
+      {% if tweet.photo %}
+  <img class="card-img-top" src="{{tweet.photo.url}}" alt="Card image cap">
+  {% else %} 
+  <img class ="card-img-top" src= "{% static 'default.jpg' %}" alt= "No image">
+  {% endif %}
+  <div class="card-body">
+    <h5 class="card-title"> {{tweet.user.username}}</h5>
+    <p class="card-text">{{tweet.text}}</p>
+    {% if request.user == tweet.user %}
+    <a href="{% url 'tweet_edit' tweet.id %}" class="btn btn-primary me-2">Edit</a>
+    <a href="{% url 'tweet_delete' tweet.id %}" class="btn btn-danger">Delete</a>
+    {% endif %}
+
+  </div>
+</div>
+{%empty %}
+<p class ="text-center text-muted">No tweets found</p>
+
+    {%endfor%}
+</div>
+{% endblock %}
